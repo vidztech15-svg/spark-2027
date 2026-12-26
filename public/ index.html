@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Pass the 2027 Spark ✨</title>
+  <meta property="og:title" content="Pass the 2027 Spark ✨" />
+  <meta property="og:description" content="Claim your 2027 Spark, pass it on, and watch your live global chain spread before midnight." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pass the 2027 Spark ✨" />
+  <meta name="twitter:description" content="How far can your 2027 Spark travel before midnight?" />
+  <style>
+    :root {
+      --bg: #07080d;
+      --card: #11131d;
+      --border: rgba(255, 255, 255, 0.09);
+      --gold: #ffb84d;
+      --ember: #ff5e3a;
+      --text: #f5f6fa;
+      --muted: #939ab0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #181326 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 48px;
+    }
+    .wrap { width: 100%; max-width: 460px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 184, 77, 0.12);
+      border: 1px solid rgba(255, 184, 77, 0.35);
+      color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--ember);
+      box-shadow: 0 0 10px var(--ember); animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
+    header { text-align: center; margin-bottom: 18px; }
+    h1 {
+      font-size: 30px; line-height: 1.1; margin: 12px 0 8px;
+      background: linear-gradient(135deg, #fff 20%, var(--gold) 70%, var(--ember) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .countdown { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; margin-top: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .invite-box {
+      background: linear-gradient(135deg, rgba(255,94,58,.15), rgba(255,184,77,.08));
+      border: 1px solid rgba(255, 184, 77, 0.35);
+      border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: center;
+    }
+    .invite-box strong { color: var(--gold); }
+    .invite-box p { font-size: 13px; color: #ddd; margin-top: 4px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+    input {
+      width: 100%; padding: 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #0a0c14; color: #fff;
+      font-size: 16px; outline: none;
+    }
+    input:focus { border-color: var(--gold); }
+    .btn {
+      width: 100%; padding: 15px; border: none; border-radius: 14px;
+      font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 14px;
+      transition: transform .12s ease, opacity .12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--ember));
+      color: #0b0a0f; box-shadow: 0 8px 28px rgba(255, 120, 60, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08); color: #fff;
+      border: 1px solid var(--border); font-size: 14px; padding: 12px;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+    .stat {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 8px; text-align: center;
+    }
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--gold); }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: .5px; }
+    .map-wrap {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: #060811; margin: 12px 0;
+    }
+    canvas#mapCanvas { width: 100%; height: 200px; display: block; }
+    .trail {
+      font-size: 13px; color: #d8dce8; background: rgba(255,255,255,0.04);
+      border-radius: 10px; padding: 10px 12px; line-height: 1.5; word-break: break-word;
+    }
+    .trail span { color: var(--gold); font-weight: 700; }
+    .link-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #080a12; border: 1px dashed rgba(255,184,77,0.45);
+      border-radius: 12px; padding: 10px 12px; margin-top: 14px; font-size: 13px; color: var(--gold);
+    }
+    .link-box span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mini-btn {
+      background: var(--gold); color: #0b0a0f; border: none; border-radius: 8px;
+      padding: 6px 10px; font-weight: 800; font-size: 12px; cursor: pointer; flex-shrink: 0;
+    }
+    .hidden { display: none !important; }
+    .muted-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #fff; color: #090a10; padding: 10px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="pill"><span class="dot"></span> <span id="globalPulse">LIVE 2027 CHAIN</span></div>
+      <h1>Pass the 2027 Spark</h1>
+      <div class="countdown" id="countdown">Counting down to 2027...</div>
+    </header>
+
+    <!-- CLAIM VIEW -->
+    <section id="claimView" class="card">
+      <div id="inviteBanner" class="invite-box hidden">
+        <div>🔥 <strong id="inviterName">Someone</strong> passed you Spark <strong id="inviterSeq">#1</strong></div>
+        <p id="inviterMeta">Keep the chain alive before midnight!</p>
+      </div>
+
+      <label for="handleInput">Your handle or name</label>
+      <input id="handleInput" type="text" maxlength="22" placeholder="@yourhandle or first name" autocomplete="off" />
+
+      <label for="cityInput">Your city (auto-detected)</label>
+      <input id="cityInput" type="text" maxlength="30" placeholder="Detecting your city..." />
+
+      <button id="claimBtn" class="btn btn-primary">⚡ Ignite My 2027 Spark</button>
+      <p class="muted-note" id="existingSwitch"></p>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashView" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:12px; color:var(--muted);">YOUR LIVE SPARK</div>
+          <div style="font-size:20px; font-weight:800;"><span id="myHandle">@you</span> <span style="color:var(--gold);" id="mySeq">#1</span></div>
+        </div>
+        <button id="refreshBtn" class="mini-btn" style="background:rgba(255,255,255,.1); color:#fff;">↻ Refresh</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-num" id="statReach">0</div>
+          <div class="stat-lbl">Reached</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statCities">1</div>
+          <div class="stat-lbl">Cities</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statDepth">0</div>
+          <div class="stat-lbl">Gen Deep</div>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <canvas id="mapCanvas" width="840" height="400"></canvas>
+      </div>
+
+      <div class="trail" id="cityTrailBox"></div>
+
+      <div class="link-box">
+        <span id="shareUrlText"></span>
+        <button id="copyBtn" class="mini-btn">Copy</button>
+      </div>
+
+      <button id="shareBtn" class="btn btn-primary">🔥 Pass Spark to Friends</button>
+      <div class="btn-row">
+        <button id="downloadBtn" class="btn btn-secondary">📸 Save Impact Card</button>
+        <button id="newSparkBtn" class="btn btn-secondary">✨ Start New</button>
+      </div>
+      <p class="muted-note">Come back anytime — your reach updates live as friends pass it on.</p>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "spark_2027_my_id";
+    let currentData = null;
+    let incomingParentId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    // Countdown to Jan 1, 2027 local time
+    function updateCountdown() {
+      const target = new Date("2027-01-01T00:00:00").getTime();
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        $("countdown").textContent = "🎆 HAPPY 2027! Final chains locked in.";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      $("countdown").textContent = `${d}d ${h}h ${m}m ${s}s until 2027`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Project lat/lng onto canvas
+    function project(lat, lng, w, h) {
+      const x = ((lng + 180) / 360) * w;
+      const y = ((90 - lat) / 180) * h;
+      return { x, y };
+    }
+
+    function drawMap(canvas, data, isCard = false) {
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle latitude/longitude grid
+      ctx.strokeStyle = "rgba(255,255,255,0.05)";
+      ctx.lineWidth = 1;
+      for (let i = 1; i < 6; i++) {
+        ctx.beginPath(); ctx.moveTo(0, (h / 6) * i); ctx.lineTo(w, (h / 6) * i); ctx.stroke();
+      }
+      for (let i = 1; i < 12; i++) {
+        ctx.beginPath(); ctx.moveTo((w / 12) * i, 0); ctx.lineTo((w / 12) * i, h); ctx.stroke();
+      }
+
+      const origin = project(data.spark.lat || 0, data.spark.lng || 0, w, h);
+      const byId = { [data.spark.id]: origin };
+      const points = [origin];
+
+      for (const hop of data.hops) {
+        const pt = project(hop.lat || 0, hop.lng || 0, w, h);
+        byId[hop.id] = pt;
+        points.push(pt);
+      }
+
+      // Draw glowing arcs from parent -> child
+      for (const hop of data.hops) {
+        const from = byId[hop.parent_id] || origin;
+        const to = byId[hop.id];
+        const midX = (from.x + to.x) / 2;
+        const midY = Math.min(from.y, to.y) - Math.min(70, Math.hypot(to.x - from.x, to.y - from.y) * 0.25);
+
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.quadraticCurveTo(midX, midY, to.x, to.y);
+        ctx.strokeStyle = "rgba(255, 184, 77, 0.55)";
+        ctx.lineWidth = isCard ? 3 : 2;
+        ctx.stroke();
+      }
+
+      // Draw child dots
+      for (const pt of points.slice(1)) {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, isCard ? 6 : 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffb84d";
+        ctx.fill();
+      }
+
+      // Origin spark glow
+      const grad = ctx.createRadialGradient(origin.x, origin.y, 2, origin.x, origin.y, isCard ? 30 : 20);
+      grad.addColorStop(0, "rgba(255, 94, 58, 1)");
+      grad.addColorStop(1, "rgba(255, 94, 58, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(origin.x, origin.y, isCard ? 30 : 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(origin.x, origin.y, isCard ? 8 : 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+    }
+
+    function renderDashboard(data) {
+      currentData = data;
+      $("claimView").classList.add("hidden");
+      $("dashView").classList.remove("hidden");
+
+      $("myHandle").textContent = data.spark.handle;
+      $("mySeq").textContent = `#${data.spark.seq}`;
+      $("statReach").textContent = data.stats.totalReach.toLocaleString();
+      $("statCities").textContent = data.stats.citiesCount.toLocaleString();
+      $("statDepth").textContent = data.stats.generations.toLocaleString();
+      $("globalPulse").textContent = `${data.stats.globalTotal.toLocaleString()} SPARKS LIT`;
+
+      const trailHtml = data.cityTrail.length > 1
+        ? `Route: <span>${data.cityTrail.join(" → ")}</span>`
+        : `Origin: <span>${data.spark.city}, ${data.spark.country}</span> — pass your link to unlock your first hop!`;
+      $("cityTrailBox").innerHTML = trailHtml;
+
+      const shareUrl = `${window.location.origin}/s/${data.spark.id}`;
+      $("shareUrlText").textContent = shareUrl;
+      drawMap($("mapCanvas"), data);
+    }
+
+    async function loadSpark(id, asDashboard = true) {
+      const res = await fetch(`/api/spark/${id}`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (asDashboard) renderDashboard(data);
+      return data;
+    }
+
+    function getSharePayload() {
+      const url = `${window.location.origin}/s/${currentData.spark.id}`;
+      const reach = currentData.stats.totalReach;
+      const text = reach > 0
+        ? `🔥 My 2027 Spark (#${currentData.spark.seq}) has already hit ${reach} people across ${currentData.stats.citiesCount} cities! Don't let the chain die:`
+        : `🔥 I'm passing you the 2027 Spark (#${currentData.spark.seq}) from ${currentData.spark.city}! Tap to keep our chain alive before midnight:`;
+      return { title: "Pass the 2027 Spark", text, url };
+    }
+
+    // Export 1080x1350 shareable Impact Card PNG
+    function downloadImpactCard() {
+      if (!currentData) return;
+      const c = document.createElement("canvas");
+      c.width = 1080; c.height = 1350;
+      const ctx = c.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+      bg.addColorStop(0, "#141026");
+      bg.addColorStop(0.55, "#07080d");
+      bg.addColorStop(1, "#1c1012");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Border frame
+      ctx.strokeStyle = "rgba(255,184,77,0.35)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(44, 44, 992, 1262);
+
+      // Header
+      ctx.fillStyle = "#ffb84d";
+      ctx.font = "bold 32px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("PASS THE 2027 SPARK", 540, 130);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 76px -apple-system, sans-serif";
+      ctx.fillText(currentData.spark.handle, 540, 230);
+
+      ctx.fillStyle = "#939ab0";
+      ctx.font = "600 34px -apple-system, sans-serif";
+      ctx.fillText(`SPARK #${currentData.spark.seq}  •  ${currentData.spark.city.toUpperCase()}`, 540, 290);
+
+      // Stats boxes
+      const stats = [
+        [currentData.stats.totalReach.toLocaleString(), "PEOPLE REACHED"],
+        [currentData.stats.citiesCount.toLocaleString(), "CITIES HIT"],
+        [currentData.stats.generations.toLocaleString(), "GEN DEEP"],
+      ];
+      stats.forEach(([num, lbl], i) => {
+        const x = 90 + i * 310;
+        ctx.fillStyle = "rgba(255,255,255,0.05)";
+        ctx.fillRect(x, 360, 280, 170);
+        ctx.fillStyle = "#ffb84d";
+        ctx.font = "900 66px -apple-system, sans-serif";
+        ctx.fillText(num, x + 140, 448);
+        ctx.fillStyle = "#939ab0";
+        ctx.font = "bold 22px -apple-system, sans-serif";
+        ctx.fillText(lbl, x + 140, 495);
+      });
+
+      // Map box
+      const mapOff = document.createElement("canvas");
+      mapOff.width = 900; mapOff.height = 440;
+      drawMap(mapOff, currentData, true);
+      ctx.fillStyle = "#060811";
+      ctx.fillRect(90, 580, 900, 440);
+      ctx.drawImage(mapOff, 90, 580);
+
+      // City trail
+      ctx.fillStyle = "#f5f6fa";
+      ctx.font = "bold 30px -apple-system, sans-serif";
+      const trail = currentData.cityTrail.slice(0, 5).join("  →  ");
+      ctx.fillText(trail, 540, 1110);
+
+      // Footer viral domain stamp
+      ctx.fillStyle = "#ffb84d";
+      ctx.font = "bold 32px -apple-system, sans-serif";
+      ctx.fillText(`Ignite yours at ${window.location.host}`, 540, 1235);
+
+      const link = document.createElement("a");
+      link.download = `spark-2027-${currentData.spark.id}.png`;
+      link.href = c.toDataURL("image/png");
+      link.click();
+      toast("Impact Card saved!");
+    }
+
+    // Event bindings
+    $("claimBtn").addEventListener("click", async () => {
+      const handle = $("handleInput").value.trim();
+      const city = $("cityInput").value.trim();
+      if (handle.length < 2) return toast("Enter your name or handle first");
+
+      $("claimBtn").disabled = true;
+      $("claimBtn").textContent = "Igniting...";
+      try {
+        const res = await fetch("/api/claim", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ handle, city, parentId: incomingParentId || "" }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed");
+        localStorage.setItem(STORAGE_KEY, data.spark.id);
+        history.replaceState({}, "", `/s/${data.spark.id}`);
+        renderDashboard(data);
+        toast("Spark ignited! Pass it on 🔥");
+      } catch (err) {
+        toast(err.message);
+      } finally {
+        $("claimBtn").disabled = false;
+        $("claimBtn").textContent = "⚡ Ignite My 2027 Spark";
+      }
+    });
+
+    $("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(`${window.location.origin}/s/${currentData.spark.id}`);
+      toast("Link copied!");
+    });
+
+    $("shareBtn").addEventListener("click", async () => {
+      const payload = getSharePayload();
+      if (navigator.share) {
+        try { await navigator.share(payload); return; } catch (_) {}
+      }
+      await navigator.clipboard.writeText(`${payload.text} ${payload.url}`);
+      toast("Share message copied!");
+    });
+
+    $("downloadBtn").addEventListener("click", downloadImpactCard);
+    $("refreshBtn").addEventListener("click", async () => {
+      await loadSpark(currentData.spark.id, true);
+      toast("Stats updated!");
+    });
+    $("newSparkBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      incomingParentId = null;
+      history.replaceState({}, "", "/");
+      $("dashView").classList.add("hidden");
+      $("claimView").classList.remove("hidden");
+      $("inviteBanner").classList.add("hidden");
+    });
+
+    // Boot sequence
+    (async function init() {
+      const savedId = localStorage.getItem(STORAGE_KEY);
+      const pathMatch = window.location.pathname.match(/^\/s\/([a-z0-9]+)/i);
+      const urlId = pathMatch ? pathMatch[1].toLowerCase() : null;
+
+      try {
+        const me = await (await fetch("/api/me")).json();
+        if (me.city) $("cityInput").value = me.city;
+        if (me.totalSparks > 0) $("globalPulse").textContent = `${me.totalSparks.toLocaleString()} SPARKS LIT`;
+      } catch (_) {}
+
+      // If visiting your own saved spark (or returning to homepage with a saved spark)
+      if (savedId && (!urlId || urlId === savedId)) {
+        const loaded = await loadSpark(savedId, true);
+        if (loaded) return;
+      }
+
+      // If visiting someone else's invite link
+      if (urlId) {
+        const inviter = await loadSpark(urlId, false);
+        if (inviter) {
+          incomingParentId = inviter.spark.id;
+          $("inviteBanner").classList.remove("hidden");
+          $("inviterName").textContent = inviter.spark.handle;
+          $("inviterSeq").textContent = `#${inviter.spark.seq}`;
+          $("inviterMeta").textContent = `From ${inviter.spark.city}, ${inviter.spark.country} • Chain already reached ${inviter.stats.citiesCount} ${inviter.stats.citiesCount === 1 ? "city" : "cities"}`;
+          $("claimBtn").textContent = "🔥 Accept & Pass the Spark";
+        }
+        if (savedId) {
+          $("existingSwitch").innerHTML = `Already have a spark? <a href="/s/${savedId}" style="color:var(--gold)">View your live stats →</a>`;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
