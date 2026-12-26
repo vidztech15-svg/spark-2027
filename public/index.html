@@ -62,14 +62,32 @@
       background: rgba(255,255,255,0.06); border: 1px solid var(--border);
       padding: 5px 12px; border-radius: 999px; font-variant-numeric: tabular-nums;
     }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(14, 16, 28, 0.9); border: 1px solid var(--border);
+      border-radius: 16px; padding: 5px; margin-top: 14px;
+    }
+    .tab-btn {
+      border: none; border-radius: 12px; padding: 11px 10px;
+      background: transparent; color: var(--muted);
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+      transition: background .18s, color .18s, box-shadow .18s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 193, 77, 0.22), rgba(255, 87, 34, 0.24));
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(255, 193, 77, 0.38);
+    }
+
     .card {
       background: var(--surface);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 22px; padding: 18px; margin-top: 14px;
+      border-radius: 22px; padding: 18px; margin-top: 12px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    /* 3-step visual explainer */
     .how-strip {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
       margin-bottom: 16px;
@@ -81,7 +99,6 @@
     .how-ico { font-size: 18px; margin-bottom: 4px; }
     .how-txt { font-size: 11px; color: #d7dced; font-weight: 600; line-height: 1.25; }
 
-    /* Invite torch-pass banner */
     .invite-card {
       background: linear-gradient(135deg, rgba(255, 87, 34, 0.2), rgba(255, 193, 77, 0.1));
       border: 1px solid rgba(255, 193, 77, 0.42);
@@ -135,7 +152,7 @@
     .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
     .btn-grid .btn { margin-top: 0; }
 
-    /* Dashboard Header & Rank */
+    /* Dashboard */
     .dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .spark-name { font-size: 22px; font-weight: 900; letter-spacing: -0.3px; }
     .spark-num { color: var(--gold); font-weight: 900; }
@@ -150,7 +167,6 @@
     .progress-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--ember)); border-radius: 999px; transition: width .5s ease; }
 
-    /* Stats */
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
     .stat {
       background: var(--surface-2); border: 1px solid var(--border);
@@ -159,7 +175,6 @@
     .stat-num { font-size: 24px; font-weight: 900; color: var(--gold); line-height: 1.1; }
     .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
 
-    /* World Map */
     .map-box {
       position: relative; border-radius: 16px; overflow: hidden;
       border: 1px solid var(--border); background: #050814; margin: 12px 0;
@@ -178,14 +193,12 @@
       border-radius: 8px; cursor: pointer;
     }
 
-    /* Route & Next Action Prompt */
     .route-box {
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 13px; padding: 11px 12px; font-size: 12.5px; line-height: 1.5; color: #dbe0f0;
     }
     .route-box strong { color: var(--gold); }
 
-    /* Copy Link Pill */
     .link-pill {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: rgba(5, 7, 14, 0.9); border: 1px dashed rgba(255, 193, 77, 0.45);
@@ -198,7 +211,6 @@
       padding: 7px 12px; font-weight: 800; font-size: 12px; cursor: pointer; flex-shrink: 0;
     }
 
-    /* Live Chain Feed */
     .feed-section { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
     .feed-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 9px; }
     .feed-list { display: flex; flex-direction: column; gap: 7px; max-height: 175px; overflow-y: auto; }
@@ -211,7 +223,60 @@
     .feed-who span { color: var(--gold); font-weight: 600; }
     .feed-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
 
+    /* Global Leaderboard */
+    .lb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .lb-head h2 { font-size: 18px; font-weight: 900; letter-spacing: -0.3px; }
+    .lb-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .lb-refresh {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: #fff; font-size: 11.5px; font-weight: 700; padding: 7px 11px;
+      border-radius: 10px; cursor: pointer;
+    }
+    .lb-sec-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: var(--gold); margin: 16px 0 9px; display: flex; align-items: center; gap: 6px;
+    }
+    .lb-sec-title:first-of-type { margin-top: 4px; }
+    .lb-list { display: flex; flex-direction: column; gap: 8px; }
+    .country-row {
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 11px 12px;
+    }
+    .country-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .country-left { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
+    .rank-num { width: 24px; text-align: center; font-size: 14px; color: var(--muted); font-weight: 800; }
+    .country-val { font-size: 12.5px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .country-bar { height: 6px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; }
+    .country-fill { height: 100%; background: linear-gradient(90deg, var(--ember), var(--gold)); border-radius: 999px; }
+
+    .chain-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 11px 12px;
+    }
+    .chain-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .chain-info { min-width: 0; }
+    .chain-name { font-size: 14px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chain-name span { color: var(--gold); font-size: 12px; }
+    .chain-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .chain-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .chain-score { font-size: 13px; font-weight: 900; color: var(--gold); }
+    .catch-link {
+      text-decoration: none; font-size: 11px; font-weight: 800;
+      padding: 5px 10px; border-radius: 8px;
+      background: rgba(255, 193, 77, 0.16); border: 1px solid rgba(255, 193, 77, 0.38);
+      color: var(--gold);
+    }
+    .catch-link.mine { background: rgba(255,255,255,0.08); border-color: var(--border); color: #fff; }
+    .lb-hype {
+      margin-top: 12px; text-align: center; font-size: 12px; color: #d7dced;
+      background: rgba(255, 87, 34, 0.12); border: 1px solid rgba(255, 193, 77, 0.25);
+      border-radius: 12px; padding: 10px 12px;
+    }
+
     .muted-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.4; }
+    footer { text-align: center; margin-top: 22px; font-size: 12px; color: var(--muted); letter-spacing: 0.4px; }
+    footer strong { color: var(--gold); }
     .hidden { display: none !important; }
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 10px);
@@ -230,6 +295,11 @@
       <p class="subtitle">Start a live flame. Pass your link. Watch it cross the world.</p>
       <div class="countdown" id="countdown">Counting down to 2027...</div>
     </header>
+
+    <nav class="tabs" role="tablist">
+      <button id="tabSpark" class="tab-btn active" type="button">🔥 My Spark</button>
+      <button id="tabBoard" class="tab-btn" type="button">🏆 Leaderboard</button>
+    </nav>
 
     <!-- CLAIM VIEW -->
     <section id="claimView" class="card">
@@ -283,7 +353,7 @@
 
       <div class="map-box">
         <div class="map-badge">🌍 Live Spark Map</div>
-        <button id="refreshBtn" class="refresh-icon">↻ Refresh</button>
+        <button id="refreshBtn" class="refresh-icon" type="button">↻ Refresh</button>
         <canvas id="mapCanvas" width="840" height="430"></canvas>
       </div>
 
@@ -291,17 +361,17 @@
 
       <div class="link-pill">
         <span id="shareUrlText"></span>
-        <button id="copyBtn" class="copy-mini">Copy</button>
+        <button id="copyBtn" class="copy-mini" type="button">Copy</button>
       </div>
 
-      <button id="waBtn" class="btn btn-wa">💬 Pass Spark on WhatsApp</button>
+      <button id="waBtn" class="btn btn-wa" type="button">💬 Pass Spark on WhatsApp</button>
       <div class="btn-grid">
-        <button id="xBtn" class="btn btn-x">𝕏 Post on X</button>
-        <button id="shareBtn" class="btn btn-ghost">↗ Share Link</button>
+        <button id="xBtn" class="btn btn-x" type="button">𝕏 Post on X</button>
+        <button id="shareBtn" class="btn btn-ghost" type="button">↗ Share Link</button>
       </div>
       <div class="btn-grid">
-        <button id="downloadBtn" class="btn btn-ghost">📸 Save Impact Card</button>
-        <button id="newSparkBtn" class="btn btn-ghost">✨ New Spark</button>
+        <button id="downloadBtn" class="btn btn-ghost" type="button">📸 Save Impact Card</button>
+        <button id="newSparkBtn" class="btn btn-ghost" type="button">✨ New Spark</button>
       </div>
 
       <div class="feed-section" id="feedSection">
@@ -311,6 +381,28 @@
 
       <p class="muted-note">Bookmark or reopen anytime — your map grows live every time friends pass your link.</p>
     </section>
+
+    <!-- LEADERBOARD VIEW -->
+    <section id="leaderboardView" class="card hidden">
+      <div class="lb-head">
+        <div>
+          <h2>Global 2027 Standings</h2>
+          <div class="lb-sub" id="lbMeta">Loading live global stats...</div>
+        </div>
+        <button id="lbRefreshBtn" class="lb-refresh" type="button">↻ Refresh</button>
+      </div>
+
+      <div class="lb-sec-title">🌍 Top 5 Countries</div>
+      <div class="lb-list" id="topCountriesList"></div>
+      <div class="lb-hype hidden" id="countryHype"></div>
+
+      <div class="lb-sec-title">⚡ Longest Active Spark Chains</div>
+      <div class="lb-list" id="topChainsList"></div>
+
+      <p class="muted-note">Standings refresh every 30 seconds to keep the relay blazing fast.</p>
+    </section>
+
+    <footer>Created by <strong>VIDZ</strong></footer>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -319,10 +411,13 @@
     const STORAGE_KEY = "spark_2027_my_id";
     let currentData = null;
     let incomingParentId = null;
+    let viewerCountry = "";
+    let sparkMode = "claim"; // "claim" or "dash"
+    let activeTab = "spark"; // "spark" or "board"
+    let lbLoaded = false;
     let animFrame = null;
     let animT = 0;
 
-    // Compact stylized world landmass outlines [lng, lat]
     const LAND = [
       [[-168,66],[-140,70],[-125,70],[-95,68],[-80,62],[-60,52],[-55,47],[-67,44],[-75,35],[-81,25],[-83,30],[-97,26],[-96,19],[-87,21],[-83,10],[-78,8],[-85,11],[-105,20],[-112,30],[-117,32],[-124,42],[-130,54],[-150,60],[-165,61]],
       [[-45,60],[-20,70],[-18,81],[-50,82],[-65,76],[-52,65]],
@@ -344,6 +439,11 @@
       { min: 100, next: 100, label: "👑 Global Supernova",  hint: "Max rank unlocked — unstoppable chain!" }
     ];
 
+    const MEDALS = ["🥇", "🥈", "🥉", "#4", "#5"];
+    const regionNames = typeof Intl !== "undefined" && Intl.DisplayNames
+      ? new Intl.DisplayNames(["en"], { type: "region" })
+      : null;
+
     const $ = (id) => document.getElementById(id);
 
     function toast(msg) {
@@ -351,6 +451,19 @@
       el.textContent = msg;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function countryFlag(code) {
+      if (!code || code.length !== 2 || code === "GLB") return "🌍";
+      const up = code.toUpperCase();
+      if (!/^[A-Z]{2}$/.test(up)) return "🌍";
+      return String.fromCodePoint(...[...up].map((c) => 127397 + c.charCodeAt(0)));
+    }
+
+    function countryName(code) {
+      if (!code || code === "GLB") return "Global";
+      try { return regionNames ? regionNames.of(code.toUpperCase()) : code.toUpperCase(); }
+      catch (_) { return code.toUpperCase(); }
     }
 
     function timeAgo(unixSec) {
@@ -376,6 +489,21 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
+    function syncViews() {
+      $("tabSpark").classList.toggle("active", activeTab === "spark");
+      $("tabBoard").classList.toggle("active", activeTab === "board");
+
+      if (activeTab === "board") {
+        $("claimView").classList.add("hidden");
+        $("dashView").classList.add("hidden");
+        $("leaderboardView").classList.remove("hidden");
+      } else {
+        $("leaderboardView").classList.add("hidden");
+        $("claimView").classList.toggle("hidden", sparkMode !== "claim");
+        $("dashView").classList.toggle("hidden", sparkMode !== "dash");
+      }
+    }
+
     function project(lat, lng, w, h) {
       return {
         x: ((lng + 180) / 360) * w,
@@ -397,14 +525,12 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Deep space background gradient
       const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, w * 0.7);
       bg.addColorStop(0, "#0c1328");
       bg.addColorStop(1, "#040712");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle latitude/longitude grid
       ctx.strokeStyle = "rgba(255,255,255,0.035)";
       ctx.lineWidth = 1;
       for (let i = 1; i < 6; i++) {
@@ -414,7 +540,6 @@
         ctx.beginPath(); ctx.moveTo((w / 12) * i, 0); ctx.lineTo((w / 12) * i, h); ctx.stroke();
       }
 
-      // World continent silhouettes
       ctx.fillStyle = "rgba(120, 145, 210, 0.14)";
       ctx.strokeStyle = "rgba(150, 175, 240, 0.22)";
       ctx.lineWidth = isCard ? 1.6 : 1.1;
@@ -440,7 +565,6 @@
         hopPts.push({ hop, pt });
       }
 
-      // Draw glowing curved arcs + animated spark comets
       hopPts.forEach(({ hop, pt }, idx) => {
         const from = byId[hop.parent_id] || origin;
         const dist = Math.hypot(pt.x - from.x, pt.y - from.y);
@@ -460,7 +584,6 @@
         ctx.lineWidth = isCard ? 3.2 : 2.1;
         ctx.stroke();
 
-        // Moving spark comet along arc
         const t = (phase + idx * 0.17) % 1;
         const cPt = quadPoint(from, ctrl, pt, t);
         ctx.beginPath();
@@ -469,7 +592,6 @@
         ctx.fill();
       });
 
-      // Child city nodes
       for (const { pt } of hopPts) {
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, isCard ? 6.5 : 4.2, 0, Math.PI * 2);
@@ -477,7 +599,6 @@
         ctx.fill();
       }
 
-      // Pulsing origin beacon
       const pulseR = isCard ? 34 : 18 + Math.sin(phase * Math.PI * 2) * 6;
       const glow = ctx.createRadialGradient(origin.x, origin.y, 2, origin.x, origin.y, pulseR);
       glow.addColorStop(0, "rgba(255, 87, 34, 0.95)");
@@ -492,7 +613,6 @@
       ctx.fillStyle = "#ffffff";
       ctx.fill();
 
-      // Origin city tag
       const label = data.spark.city || "Origin";
       ctx.font = `700 ${isCard ? 22 : 16}px -apple-system, sans-serif`;
       const tw = ctx.measureText(label).width;
@@ -507,7 +627,7 @@
     function startMapAnimation() {
       if (animFrame) cancelAnimationFrame(animFrame);
       function tick() {
-        if (currentData && !$("dashView").classList.contains("hidden")) {
+        if (currentData && activeTab === "spark" && sparkMode === "dash") {
           animT = (animT + 0.0055) % 1;
           drawMap($("mapCanvas"), currentData, false, animT);
         }
@@ -529,8 +649,9 @@
 
     function renderDashboard(data) {
       currentData = data;
-      $("claimView").classList.add("hidden");
-      $("dashView").classList.remove("hidden");
+      sparkMode = "dash";
+      activeTab = "spark";
+      syncViews();
 
       $("myHandle").textContent = data.spark.handle;
       $("mySeq").textContent = `#${data.spark.seq}`;
@@ -550,7 +671,6 @@
       $("statDepth").textContent = data.stats.generations.toLocaleString();
       $("globalPulse").textContent = `${data.stats.globalTotal.toLocaleString()} SPARKS LIT`;
 
-      // Route summary
       const routeBox = $("routeBox");
       routeBox.textContent = "";
       if (data.cityTrail.length > 1) {
@@ -568,7 +688,6 @@
 
       $("shareUrlText").textContent = `${window.location.origin}/s/${data.spark.id}`;
 
-      // Live chain feed
       const feedList = $("feedList");
       feedList.textContent = "";
       if (data.hops.length === 0) {
@@ -603,6 +722,156 @@
       }
 
       startMapAnimation();
+    }
+
+    async function loadLeaderboard(showToast = false) {
+      try {
+        const res = await fetch("/api/leaderboard");
+        if (!res.ok) throw new Error("Failed");
+        const lb = await res.json();
+        lbLoaded = true;
+
+        $("lbMeta").textContent = `${lb.globalTotal.toLocaleString()} sparks across ${lb.countriesTotal.toLocaleString()} ${lb.countriesTotal === 1 ? "country" : "countries"}`;
+        if (lb.globalTotal > 0) {
+          $("globalPulse").textContent = `${lb.globalTotal.toLocaleString()} SPARKS LIT`;
+        }
+
+        // Top 5 Countries
+        const cList = $("topCountriesList");
+        cList.textContent = "";
+        if (!lb.topCountries.length) {
+          const empty = document.createElement("div");
+          empty.className = "country-row";
+          empty.style.color = "var(--muted)";
+          empty.style.fontSize = "13px";
+          empty.textContent = "No sparks lit yet — be the first to put your country at #1!";
+          cList.appendChild(empty);
+        } else {
+          const topCount = Math.max(1, lb.topCountries[0].count);
+          const total = Math.max(1, lb.globalTotal);
+          lb.topCountries.forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className = "country-row";
+
+            const top = document.createElement("div");
+            top.className = "country-top";
+
+            const left = document.createElement("div");
+            left.className = "country-left";
+            const medal = document.createElement("span");
+            medal.className = "rank-num";
+            medal.textContent = MEDALS[idx] || `#${idx + 1}`;
+            const label = document.createElement("span");
+            label.textContent = `${countryFlag(item.country)} ${countryName(item.country)}`;
+            left.append(medal, label);
+
+            const val = document.createElement("div");
+            val.className = "country-val";
+            const sharePct = Math.max(1, Math.round((item.count / total) * 100));
+            val.textContent = `${item.count.toLocaleString()} (${sharePct}%)`;
+
+            top.append(left, val);
+
+            const bar = document.createElement("div");
+            bar.className = "country-bar";
+            const fill = document.createElement("div");
+            fill.className = "country-fill";
+            fill.style.width = `${Math.max(8, Math.round((item.count / topCount) * 100))}%`;
+            bar.appendChild(fill);
+
+            row.append(top, bar);
+            cList.appendChild(row);
+          });
+
+          // Country rivalry callout
+          const myC = currentData?.spark?.country || viewerCountry;
+          const hypeEl = $("countryHype");
+          if (myC && myC !== "GLB") {
+            const topC = lb.topCountries[0].country;
+            hypeEl.classList.remove("hidden");
+            if (topC === myC) {
+              hypeEl.textContent = `${countryFlag(myC)} ${countryName(myC)} is #1 right now! Keep passing your link to hold the crown 👑`;
+            } else {
+              hypeEl.textContent = `Pass your link to push ${countryFlag(myC)} ${countryName(myC)} past ${countryFlag(topC)} ${countryName(topC)}! 🔥`;
+            }
+          } else {
+            hypeEl.classList.add("hidden");
+          }
+        }
+
+        // Top 5 Longest Chains
+        const chList = $("topChainsList");
+        chList.textContent = "";
+        const myRootId = currentData?.spark?.root_id || "";
+        if (!lb.topChains.length) {
+          const empty = document.createElement("div");
+          empty.className = "chain-row";
+          empty.style.color = "var(--muted)";
+          empty.style.fontSize = "13px";
+          empty.textContent = "Light a spark to start the #1 chain of 2027!";
+          chList.appendChild(empty);
+        } else {
+          lb.topChains.forEach((ch, idx) => {
+            const row = document.createElement("div");
+            row.className = "chain-row";
+
+            const left = document.createElement("div");
+            left.className = "chain-left";
+
+            const medal = document.createElement("span");
+            medal.className = "rank-num";
+            medal.textContent = MEDALS[idx] || `#${idx + 1}`;
+
+            const info = document.createElement("div");
+            info.className = "chain-info";
+
+            const name = document.createElement("div");
+            name.className = "chain-name";
+            name.textContent = `${ch.starterHandle} `;
+            const seqSpan = document.createElement("span");
+            seqSpan.textContent = `#${ch.rootSeq}`;
+            name.appendChild(seqSpan);
+
+            const meta = document.createElement("div");
+            meta.className = "chain-meta";
+            meta.textContent = `${countryFlag(ch.starterCountry)} ${ch.starterCity} • ${ch.citiesCount} ${ch.citiesCount === 1 ? "city" : "cities"} • ${ch.maxDepth} gen • ${timeAgo(ch.lastActive)}`;
+
+            info.append(name, meta);
+            left.append(medal, info);
+
+            const right = document.createElement("div");
+            right.className = "chain-right";
+
+            const score = document.createElement("div");
+            score.className = "chain-score";
+            score.textContent = `🔥 ${ch.totalSparks.toLocaleString()}`;
+
+            const link = document.createElement("a");
+            link.className = "catch-link";
+            if (myRootId && myRootId === ch.rootId) {
+              link.classList.add("mine");
+              link.href = "#";
+              link.textContent = "Your Chain ✨";
+              link.addEventListener("click", (e) => {
+                e.preventDefault();
+                activeTab = "spark";
+                syncViews();
+              });
+            } else {
+              link.href = `/s/${ch.rootId}`;
+              link.textContent = "Catch →";
+            }
+
+            right.append(score, link);
+            row.append(left, right);
+            chList.appendChild(row);
+          });
+        }
+
+        if (showToast) toast("Leaderboard updated!");
+      } catch (_) {
+        $("lbMeta").textContent = "Could not load standings right now.";
+      }
     }
 
     async function loadSpark(id, asDashboard = true) {
@@ -684,7 +953,11 @@
 
       ctx.fillStyle = "#ffc14d";
       ctx.font = "800 32px -apple-system, sans-serif";
-      ctx.fillText(`Catch the spark at ${window.location.host}`, 540, 1235);
+      ctx.fillText(`Catch the spark at ${window.location.host}`, 540, 1230);
+
+      ctx.fillStyle = "#969db5";
+      ctx.font = "700 22px -apple-system, sans-serif";
+      ctx.fillText("Created by VIDZ", 540, 1274);
 
       const link = document.createElement("a");
       link.download = `spark-2027-${currentData.spark.id}.png`;
@@ -693,7 +966,21 @@
       toast("Impact Card saved!");
     }
 
-    // Button listeners
+    // Tab listeners
+    $("tabSpark").addEventListener("click", () => {
+      activeTab = "spark";
+      syncViews();
+    });
+
+    $("tabBoard").addEventListener("click", () => {
+      activeTab = "board";
+      syncViews();
+      if (!lbLoaded) loadLeaderboard(false);
+    });
+
+    $("lbRefreshBtn").addEventListener("click", () => loadLeaderboard(true));
+
+    // Action listeners
     $("claimBtn").addEventListener("click", async () => {
       const handle = $("handleInput").value.trim();
       const city = $("cityInput").value.trim();
@@ -712,6 +999,7 @@
         if (!res.ok) throw new Error(data.error || "Could not light spark");
         localStorage.setItem(STORAGE_KEY, data.spark.id);
         history.replaceState({}, "", `/s/${data.spark.id}`);
+        lbLoaded = false;
         renderDashboard(data);
         toast("🔥 Spark lit! Pass it on!");
       } catch (err) {
@@ -755,11 +1043,12 @@
     $("newSparkBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
       incomingParentId = null;
+      sparkMode = "claim";
+      activeTab = "spark";
       history.replaceState({}, "", "/");
-      $("dashView").classList.add("hidden");
-      $("claimView").classList.remove("hidden");
       $("inviteCard").classList.add("hidden");
       $("claimBtn").textContent = "🔥 Light My 2027 Spark";
+      syncViews();
     });
 
     // Boot
@@ -771,6 +1060,7 @@
       try {
         const me = await (await fetch("/api/me")).json();
         if (me.city) $("cityInput").value = me.city;
+        if (me.country) viewerCountry = me.country;
         if (me.totalSparks > 0) $("globalPulse").textContent = `${me.totalSparks.toLocaleString()} SPARKS LIT`;
       } catch (_) {}
 
@@ -800,6 +1090,7 @@
           sw.appendChild(a);
         }
       }
+      syncViews();
     })();
   </script>
 </body>
