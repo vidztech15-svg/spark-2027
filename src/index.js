@@ -1,4 +1,6 @@
 const ALPHABET = "23456789abcdefghjkmnpqrstuvwxyz";
+const LB_CACHE_MS = 30_000;
+let lbMemCache = { data: null, expiresAt: 0 };
 
 function makeId(len = 6) {
   const bytes = new Uint8Array(len);
@@ -12,7 +14,7 @@ function makeId(len = 6) {
 
 function cleanText(input, maxLen = 24) {
   return String(input || "")
-    .replace(/[<>\"'&]/g, "")
+    .replace(/[<>"'&]/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLen);
@@ -83,7 +85,6 @@ async function getSparkData(db, id) {
   const parent = parentRes.results[0] || null;
   const globalTotal = globalRes.results[0]?.total_sparks || 1;
 
-  // Unique city trail starting from this spark
   const cityTrail = [spark.city];
   for (let i = hops.length - 1; i >= 0; i--) {
     const c = hops[i].city;
@@ -108,6 +109,74 @@ async function getSparkData(db, id) {
   };
 }
 
+async function getLeaderboardData(db) {
+  const [countriesRes, chainsRes, totalsRes] = await db.batch([
+    db.prepare(
+      `SELECT country, COUNT(*) AS sparks_count
+       FROM sparks
+       WHERE country != ''
+       GROUP BY country
+       ORDER BY sparks_count DESC
+       LIMIT 5`
+    ),
+    db.prepare(
+      `SELECT
+         r.id AS root_id,
+         r.seq AS root_seq,
+         r.handle AS starter_handle,
+         r.city AS starter_city,
+         r.country AS starter_country,
+         c.total_sparks,
+         c.max_depth,
+         c.cities_count,
+         c.last_active
+       FROM (
+         SELECT
+           root_id,
+           COUNT(*) AS total_sparks,
+           MAX(depth) AS max_depth,
+           COUNT(DISTINCT city) AS cities_count,
+           MAX(created_at) AS last_active
+         FROM sparks
+         GROUP BY root_id
+         ORDER BY total_sparks DESC, max_depth DESC, last_active DESC
+         LIMIT 5
+       ) c
+       JOIN sparks r ON r.id = c.root_id
+       ORDER BY c.total_sparks DESC, c.max_depth DESC, c.last_active DESC`
+    ),
+    db.prepare(
+      `SELECT
+         COUNT(*) AS total_sparks,
+         COUNT(DISTINCT country) AS total_countries
+       FROM sparks`
+    ),
+  ]);
+
+  const totals = totalsRes.results[0] || { total_sparks: 0, total_countries: 0 };
+
+  return {
+    globalTotal: Number(totals.total_sparks || 0),
+    countriesTotal: Number(totals.total_countries || 0),
+    updatedAt: Math.floor(Date.now() / 1000),
+    topCountries: (countriesRes.results || []).map((row) => ({
+      country: row.country,
+      count: Number(row.sparks_count || 0),
+    })),
+    topChains: (chainsRes.results || []).map((row) => ({
+      rootId: row.root_id,
+      rootSeq: Number(row.root_seq || 0),
+      starterHandle: row.starter_handle,
+      starterCity: row.starter_city,
+      starterCountry: row.starter_country,
+      totalSparks: Number(row.total_sparks || 1),
+      maxDepth: Number(row.max_depth || 0),
+      citiesCount: Number(row.cities_count || 1),
+      lastActive: Number(row.last_active || 0),
+    })),
+  };
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -126,7 +195,37 @@ export default {
       });
     }
 
-    // 2. Claim / pass a spark
+    // 2. Live Global Leaderboard (cached 30s in-isolate + edge cache)
+    if (pathname === "/api/leaderboard" && request.method === "GET") {
+      const now = Date.now();
+      if (lbMemCache.data && now < lbMemCache.expiresAt) {
+        return json(lbMemCache.data, 200, {
+          "Cache-Control": "public, max-age=30",
+        });
+      }
+
+      const cache = caches.default;
+      const cacheKey = new Request(url.toString(), { method: "GET" });
+      try {
+        const cached = await cache.match(cacheKey);
+        if (cached) return cached;
+      } catch (_) {}
+
+      const data = await getLeaderboardData(env.DB);
+      lbMemCache = { data, expiresAt: now + LB_CACHE_MS };
+
+      const response = json(data, 200, {
+        "Cache-Control": "public, max-age=30",
+      });
+
+      try {
+        ctx.waitUntil(cache.put(cacheKey, response.clone()));
+      } catch (_) {}
+
+      return response;
+    }
+
+    // 3. Claim / pass a spark
     if (pathname === "/api/claim" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -166,6 +265,11 @@ export default {
           .bind(id, handle, parent ? parent.id : null, rootId, path, depth, city, country, lat, lng, now)
           .run();
 
+        // Keep early testing instant; rely on 30s cache once traffic ramps up
+        if (!lbMemCache.data || lbMemCache.data.globalTotal < 50) {
+          lbMemCache.expiresAt = 0;
+        }
+
         const data = await getSparkData(env.DB, id);
         return json(data, 201);
       } catch (err) {
@@ -173,7 +277,7 @@ export default {
       }
     }
 
-    // 3. Fetch spark stats & map points (edge-cached 10s to survive viral spikes)
+    // 4. Fetch spark stats & map points (edge-cached 10s)
     if (pathname.startsWith("/api/spark/") && request.method === "GET") {
       const id = cleanText(pathname.replace("/api/spark/", ""), 12).toLowerCase();
       if (!id) return json({ error: "Missing spark ID" }, 400);
@@ -199,7 +303,7 @@ export default {
       return response;
     }
 
-    // 4. Dynamic share link (/s/:id) with personalized WhatsApp / X link preview
+    // 5. Dynamic share link (/s/:id) with personalized WhatsApp / X link preview
     if (pathname.startsWith("/s/")) {
       const id = cleanText(pathname.replace("/s/", "").split("/")[0], 12).toLowerCase();
       const assetRes = await env.ASSETS.fetch(new Request(new URL("/index.html", request.url)));
@@ -236,7 +340,6 @@ export default {
         .transform(assetRes);
     }
 
-    // Fallback to static assets
     return env.ASSETS.fetch(request);
   },
 };
